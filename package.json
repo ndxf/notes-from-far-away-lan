@@ -1,0 +1,12 @@
+{
+  "name": "notes-from-far-away-lan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-first, single-user note-taking app for LAN use",
+  "scripts": {
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build && cd ../backend && npm run build",
+    "start": "cd backend && npm start"
+  }
+}

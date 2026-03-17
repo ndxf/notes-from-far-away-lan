@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Custom Properties ──────────────────────────────────────────────────
+   Both themes are defined here as CSS variables so every component can
+   reference them without needing dark: prefixes on every element.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* ── Citrus Dream (Light) ───────────────────────────────────────────────── */
+  --bg-primary:    #ffffff;
+  --bg-secondary:  #f8f8f6;
+  --bg-card:       #ffffff;
+  --bg-drawer:     #fafaf8;
+  --bg-overlay:    rgba(0, 0, 0, 0.35);
+
+  --text-primary:  #0a0a0a;
+  --text-secondary:#6b7280;
+  --text-muted:    #9ca3af;
+
+  --accent-primary:  #f59e0b;   /* amber-500 — warm lemon */
+  --accent-secondary:#10b981;   /* emerald-500 */
+  --accent-glow:     rgba(245, 158, 11, 0.25);
+
+  --border:        #e5e7eb;
+  --border-focus:  #f59e0b;
+
+  --shadow-card:   0 2px 16px -4px rgba(0, 0, 0, 0.10),
+                   0 1px 4px -2px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 8px 32px -6px rgba(0, 0, 0, 0.16),
+                       0 2px 8px -2px rgba(0, 0, 0, 0.08);
+  --shadow-drawer: 4px 0 32px -8px rgba(0, 0, 0, 0.18);
+  --shadow-fab:    0 6px 24px -4px rgba(245, 158, 11, 0.55);
+
+  --radius-card:   1.25rem;     /* 20px */
+  --radius-button: 0.75rem;     /* 12px */
+}
+
+.dark {
+  /* ── Void Elegance (Dark) ───────────────────────────────────────────────── */
+  --bg-primary:    #0a0a0a;
+  --bg-secondary:  #111111;
+  --bg-card:       rgba(255, 255, 255, 0.04);
+  --bg-drawer:     #0d0d0d;
+  --bg-overlay:    rgba(0, 0, 0, 0.65);
+
+  --text-primary:  #f1f5f9;
+  --text-secondary:#94a3b8;
+  --text-muted:    #64748b;
+
+  --accent-primary:  #22d3ee;   /* cyan-400 — electric */
+  --accent-secondary:#818cf8;   /* indigo-400 */
+  --accent-glow:     rgba(34, 211, 238, 0.20);
+
+  --border:        rgba(255, 255, 255, 0.08);
+  --border-focus:  #22d3ee;
+
+  --shadow-card:   0 2px 20px -4px rgba(0, 0, 0, 0.55),
+                   inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-card-hover: 0 8px 40px -8px rgba(0, 0, 0, 0.75),
+                       inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --shadow-drawer: 4px 0 40px -8px rgba(0, 0, 0, 0.6);
+  --shadow-fab:    0 6px 28px -4px rgba(34, 211, 238, 0.45);
+}
+
+/* ─── Base Styles ────────────────────────────────────────────────────────────*/
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100dvh;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────────────*/
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ─── Focus ring ─────────────────────────────────────────────────────────────*/
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── Selection ──────────────────────────────────────────────────────────────*/
+
+::selection {
+  background-color: var(--accent-glow);
+  color: var(--text-primary);
+}
+
+/* ─── Utility classes ────────────────────────────────────────────────────────*/
+
+.glass {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid var(--border);
+}
+
+.dark .glass {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ─── Note card masonry column ───────────────────────────────────────────────
+   CSS columns-based masonry — cards maintain natural height without gaps.     */
+
+.note-masonry {
+  column-gap: 1.25rem;
+}
+.note-masonry > * {
+  break-inside: avoid;
+  margin-bottom: 1.25rem;
+}
+
+/* ─── Textarea auto-resize base ──────────────────────────────────────────────*/
+
+textarea.auto-resize {
+  resize: none;
+  overflow: hidden;
+  min-height: 6rem;
+  field-sizing: content; /* Chrome 123+ */
+}
+
+/* ─── Theme transition ───────────────────────────────────────────────────────*/
+
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: ease;
+}
+
+/* Opt out from transition for transforms (animations should remain snappy) */
+.no-color-transition,
+.no-color-transition * {
+  transition: none !important;
+}

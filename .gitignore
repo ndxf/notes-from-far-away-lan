@@ -1,0 +1,43 @@
+# ─── Dependencies ─────────────────────────────────────────────────────────────
+node_modules/
+**/node_modules/
+
+# ─── Build output ─────────────────────────────────────────────────────────────
+dist/
+**/dist/
+
+# ─── Environment & secrets ────────────────────────────────────────────────────
+# Never commit real env files — use .env.example as the template
+.env
+.env.local
+.env.*.local
+
+# ─── Persistent data (SQLite DB) ─────────────────────────────────────────────
+# The data/ directory is created at runtime and mounted as a Docker volume.
+# It contains the SQLite database with all notes and the bcrypt password hash.
+data/
+**/data/*.db
+**/data/*.db-shm
+**/data/*.db-wal
+
+# ─── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ─── OS & editor ──────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ─── TypeScript ───────────────────────────────────────────────────────────────
+*.tsbuildinfo
+
+# ─── Misc ─────────────────────────────────────────────────────────────────────
+.cache/
+*.local

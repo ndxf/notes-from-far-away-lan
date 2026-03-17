@@ -1,0 +1,24 @@
+services:
+  notes:
+    build: .
+    container_name: notes-from-far-away-lan
+    restart: unless-stopped
+    # docker-compose automatically reads HOST_PORT and PORT from the root .env file.
+    # Override them there to change which port the app is reachable on.
+    ports:
+      - "${HOST_PORT:-6970}:${PORT:-3000}"
+    volumes:
+      - ./data:/app/data
+    environment:
+      # NODE_ENV is hardcoded to production for the container run.
+      - NODE_ENV=production
+      # Data directory is always the Docker volume mount point.
+      - DATA_DIR=/app/data
+      # Pass PORT into the container from the .env / shell environment.
+      - PORT=${PORT:-3000}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:${PORT:-3000}/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s

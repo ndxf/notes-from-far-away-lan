@@ -1,0 +1,26 @@
+# Dependencies (installed fresh inside the image)
+node_modules
+*/node_modules
+*/*/node_modules
+
+# Build artefacts
+**/dist
+
+# Git
+**/.git
+**/.gitignore
+
+# Environment files — secrets must never enter the image
+.env
+.env.local
+**/.env
+**/.env.local
+
+# Persistent data (volume-mounted at runtime)
+data
+
+# Noise
+*.log
+.DS_Store
+*.tsbuildinfo
+**/README.md
