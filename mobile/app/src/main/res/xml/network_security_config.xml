@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Allow plaintext HTTP traffic to any host.
+    This is intentional: the LAN server runs over HTTP only.
+    For HTTPS support, run the server behind a reverse proxy (nginx/Caddy)
+    and remove this config.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

@@ -38,6 +38,16 @@ Thumbs.db
 # ─── TypeScript ───────────────────────────────────────────────────────────────
 *.tsbuildinfo
 
+# ─── Android build artefacts ──────────────────────────────────────────────────
+mobile/.gradle/
+mobile/local.properties
+mobile/app/build/
+mobile/build/
+mobile/**/*.apk
+mobile/**/*.aab
+mobile/**/*.keystore
+mobile/**/*.jks
+
 # ─── Misc ─────────────────────────────────────────────────────────────────────
 .cache/
 *.local

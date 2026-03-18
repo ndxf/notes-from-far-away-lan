@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Minimal window theme used before Compose takes over.
+        android:Theme.Black.NoTitleBar is available on every API level without
+        any extra dependency — Compose draws everything itself so the base
+        theme only needs to hide the title bar and set a neutral background.
+    -->
+    <style name="Theme.Nfal" parent="android:Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    </style>
+
+    <!-- Splash screen theme — shown while the app cold-starts -->
+    <style name="Theme.Nfal.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#050509</item>
+        <!-- Point at the adaptive-icon foreground drawable, not the mipmap -->
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.Nfal</item>
+    </style>
+</resources>
